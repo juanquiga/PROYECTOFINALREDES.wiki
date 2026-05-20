@@ -27,7 +27,9 @@ Active Directory fue seleccionado sobre alternativas como OpenLDAP por las sigui
 
 6.3 Estructura Organizativa (OUs)
 
-Se crearon dos Unidades Organizativas (OUs) para organizar los usuarios según su rol dentro de la empresa.
+Con el objetivo de administrar de forma centralizada los usuarios, permisos y políticas de seguridad dentro del dominio corporativo, se implementó una estructura organizativa basada en Unidades Organizativas (OUs) en Active Directory. Esta estructura permite aplicar políticas diferenciadas según el rol de cada usuario dentro de la empresa, siguiendo el principio de mínimo privilegio.
+
+Se crearon dos OUs principales: Empleados y SoporteTecnico. Cada OU contiene sus respectivos grupos de seguridad y usuarios asociados.
 
 Estructura del dominio:
 
@@ -40,6 +42,12 @@ surconnect.dtj.net
 └── SoporteTecnico
     ├── Grupo: SoporteTecnico
     └── Usuario: csoporte (Carlos Soporte)
+
+La OU “Empleados” agrupa a los usuarios normales de la organización, quienes tienen restricciones de seguridad más estrictas mediante políticas de grupo (GPO), como bloqueo del CMD, restricción del Panel de Control y limitación de instalación de software.
+
+Por otro lado, la OU “SoporteTecnico” contiene a los analistas de soporte técnico, quienes requieren permisos administrativos adicionales para realizar tareas de mantenimiento, diagnóstico y soporte sobre los equipos de la organización. Debido a esto, las políticas aplicadas a esta OU son menos restrictivas.
+
+Esta separación lógica mediante OUs facilita la administración centralizada de usuarios y políticas, mejora la organización del directorio activo y permite aplicar configuraciones específicas según el perfil de cada grupo dentro de la empresa.
 
 ------------------------------------------------------------
 
