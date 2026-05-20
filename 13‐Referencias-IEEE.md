@@ -2,9 +2,9 @@
 
 Las siguientes referencias fueron consultadas durante el diseño, implementación y documentación del proyecto, siguiendo el formato IEEE para citaciones bibliográficas.
 
-============================================================
+
 13.1 Estándares y RFCs
-============================================================
+
 
 [1] J. Postel y J. Reynolds, “File Transfer Protocol (FTP),” IETF, RFC 959, oct. 1985. [En línea]. Disponible en:
 https://datatracker.ietf.org/doc/html/rfc959
@@ -24,9 +24,8 @@ https://datatracker.ietf.org/doc/html/rfc4251
 [6] S. Deering y R. Hinden, “Internet Protocol, Version 6 (IPv6) Specification,” IETF, RFC 2460, dic. 1998. [En línea]. Disponible en:
 https://datatracker.ietf.org/doc/html/rfc2460
 
-============================================================
+
 13.2 Libros de Referencia
-============================================================
 
 [7] A. S. Tanenbaum y D. J. Wetherall, Computer Networks, 5.ª ed. Upper Saddle River, NJ, USA: Prentice Hall, 2011.
 
@@ -34,9 +33,9 @@ https://datatracker.ietf.org/doc/html/rfc2460
 
 [9] B. A. Forouzan, Data Communications and Networking, 5.ª ed. New York, NY, USA: McGraw-Hill, 2013.
 
-============================================================
+
 13.3 Documentación Técnica Oficial
-============================================================
+
 
 [10] Oracle Corporation, “Oracle VM VirtualBox User Manual,” Oracle, 2024. [En línea]. Disponible en:
 https://www.virtualbox.org/manual/
