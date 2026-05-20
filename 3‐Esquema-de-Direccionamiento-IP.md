@@ -1,9 +1,69 @@
-<head></head><hr class="border-border-200 border-t-0.5 my-3 mx-1.5" style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><h3 class="text-text-100 mt-3 -mb-1 text-[1.125rem] font-bold" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">3. Esquema de Direccionamiento IP</h3><h4 class="text-text-100 mt-2 -mb-1 text-base font-bold" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">3.1 Justificación del bloque base</h4><p class="font-claude-response-body break-words whitespace-normal leading-[1.7]" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">El bloque de direcciones seleccionado para la red de SurConnect IT Solutions es<span class="Apple-converted-space"> </span><strong>172.16.0.0/16</strong>, perteneciente al rango de direcciones privadas definido en el RFC 1918 — Address Allocation for Private Internets. Este bloque fue elegido por las siguientes razones:</p><ul class="[li_&amp;]:mb-0 [li_&amp;]:mt-1 [li_&amp;]:gap-1 [&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc flex flex-col gap-1 pl-8 mb-3" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><li class="font-claude-response-body whitespace-normal break-words pl-2">Ofrece hasta 65.534 hosts disponibles, suficiente para albergar todas las zonas con amplio margen de crecimiento</li><li class="font-claude-response-body whitespace-normal break-words pl-2">Es ampliamente utilizado en redes empresariales de mediana y gran escala</li><li class="font-claude-response-body whitespace-normal break-words pl-2">Permite derivar subredes de distintos tamaños mediante VLSM, optimizando el uso del espacio de direcciones</li></ul><h4 class="text-text-100 mt-2 -mb-1 text-base font-bold" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">3.2 Metodología de diseño — VLSM</h4><p class="font-claude-response-body break-words whitespace-normal leading-[1.7]" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Se aplicó la metodología VLSM (Variable Length Subnet Masking) para asignar a cada zona exactamente el espacio de direcciones necesario, evitando el desperdicio de IPs. El proceso siguió las siguientes preguntas guía del diseño estructurado:</p><p class="font-claude-response-body break-words whitespace-normal leading-[1.7]" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><strong>¿Cuántas zonas de red existen?</strong><span class="Apple-converted-space"> </span>Cuatro zonas: LAN, Servidores Internos, DMZ y WAN.</p><p class="font-claude-response-body break-words whitespace-normal leading-[1.7]" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><strong>¿Cuántos hosts requiere cada zona considerando el crecimiento proyectado del 30%?</strong></p><div class="overflow-x-auto w-full px-2 mb-6" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">
-Zona | Hosts actuales | Con 30% crecimiento | Hosts requeridos
--- | -- | -- | --
-LAN | 9.000 empleados | 9.000 × 1.30 | 11.700
-Servidores Internos | 2 servidores | Con margen | 3
-DMZ | 1 servidor | Con margen | 2
-WAN | 2 (enlace punto a punto) | Sin crecimiento | 2
+3. Esquema de Direccionamiento IP
 
-</div><h4 class="text-text-100 mt-2 -mb-1 text-base font-bold" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">3.5 Nota sobre la implementación</h4><p class="font-claude-response-body break-words whitespace-normal leading-[1.7]" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Durante la implementación en entorno virtualizado con VMs distribuidas en tres equipos físicos conectados por WiFi, fue necesario adaptar el esquema de direccionamiento para que las VMs pudieran comunicarse a través de la red inalámbrica. Las VMs fueron configuradas en modo<span class="Apple-converted-space"> </span><strong>Bridged (Adaptador Puente)</strong>, lo que les permitió obtener IPs del rango del router WiFi (192.168.1.x), manteniendo el esquema de direccionamiento original (172.16.x.x) como referencia de diseño para la documentación y la arquitectura lógica de la red.</p>
+3.1 Justificación del Bloque Base
+
+El bloque de direcciones seleccionado para la red de SurConnect IT Solutions es 172.16.0.0/16, perteneciente al rango de direcciones privadas definido en el RFC 1918 — Address Allocation for Private Internets.
+
+Este bloque fue elegido por las siguientes razones:
+
+- Ofrece hasta 65.534 hosts disponibles, suficiente para albergar todas las zonas con amplio margen de crecimiento.
+- Es ampliamente utilizado en redes empresariales de mediana y gran escala.
+- Permite derivar subredes de distintos tamaños mediante VLSM, optimizando el uso del espacio de direcciones.
+
+------------------------------------------------------------
+
+3.2 Metodología de Diseño — VLSM
+
+Se aplicó la metodología VLSM (Variable Length Subnet Masking) para asignar a cada zona exactamente el espacio de direcciones necesario, evitando el desperdicio de IPs.
+
+El proceso siguió las siguientes preguntas guía del diseño estructurado:
+
+¿Cuántas zonas de red existen?
+
+- Cuatro zonas:
+  - LAN
+  - Servidores Internos
+  - DMZ
+  - WAN
+
+------------------------------------------------------------
+
+¿Cuántos hosts requiere cada zona considerando un crecimiento proyectado del 30%?
+
+| Zona                    | Hosts actuales | Crecimiento proyectado | Hosts requeridos |
+|-------------------------|----------------|------------------------|------------------|
+| LAN                     | 9.000 empleados | 9.000 × 1.30          | 11.700           |
+| Servidores Internos     | 2 servidores    | Con margen            | 3                |
+| DMZ                     | 1 servidor      | Con margen            | 2                |
+| WAN                     | 2 hosts         | Sin crecimiento       | 2                |
+
+------------------------------------------------------------
+
+3.3 Asignación de Subredes
+
+| Zona                    | Subred             | Máscara               | Hosts Disponibles |
+|-------------------------|--------------------|-----------------------|-------------------|
+| LAN                     | 172.16.0.0/18      | 255.255.192.0         | 16.382            |
+| Servidores Internos     | 172.16.64.0/29     | 255.255.255.248       | 6                 |
+| DMZ                     | 172.16.64.8/29     | 255.255.255.248       | 6                 |
+| WAN                     | 172.16.64.16/30    | 255.255.255.252       | 2                 |
+
+------------------------------------------------------------
+
+3.4 Justificación Técnica del Diseño
+
+La subred LAN fue dimensionada con una máscara /18 debido a que proporciona más de 16.000 hosts utilizables, suficiente para cubrir los 11.700 hosts requeridos considerando el crecimiento proyectado de la empresa.
+
+Las zonas de Servidores Internos y DMZ fueron configuradas con máscaras /29 debido a que únicamente requieren pocos dispositivos y esta máscara proporciona seis hosts utilizables, suficientes para crecimiento futuro sin desperdiciar direcciones IP.
+
+La zona WAN utiliza una máscara /30, ideal para enlaces punto a punto, ya que proporciona exactamente dos direcciones IP utilizables.
+
+------------------------------------------------------------
+
+3.5 Nota sobre la Implementación
+
+Durante la implementación en entorno virtualizado con máquinas virtuales distribuidas en tres equipos físicos conectados por WiFi, fue necesario adaptar el esquema de direccionamiento para permitir la comunicación entre las VMs a través de la red inalámbrica.
+
+Las máquinas virtuales fueron configuradas en modo Bridged (Adaptador Puente), lo que les permitió obtener direcciones IP del rango del router WiFi (192.168.1.x).
+
+Sin embargo, el esquema de direccionamiento original basado en 172.16.x.x se mantuvo como referencia oficial de diseño para la documentación y la arquitectura lógica de la red.
