@@ -1,9 +1,5 @@
 12. Conclusiones y Recomendaciones
 
-============================================================
-12.1 Conclusiones
-============================================================
-
 Conclusión 1 — Segmentación de red como principio fundamental de seguridad
 
 La implementación de zonas de seguridad diferenciadas (LAN, Servidores Internos, DMZ y WAN) demostró ser el fundamento sobre el cual se construye toda la seguridad perimetral de la red. Al separar los servidores internos de la DMZ y de la LAN mediante pfSense, se garantiza que una eventual vulnerabilidad en el servidor web no comprometa directamente el directorio de usuarios ni los archivos internos de la organización.
