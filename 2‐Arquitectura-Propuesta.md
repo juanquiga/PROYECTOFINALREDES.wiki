@@ -1,33 +1,79 @@
-<head></head><h4 class="text-text-100 mt-2 -mb-1 text-base font-bold" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">2.1 Topología de red</h4><p class="font-claude-response-body break-words whitespace-normal leading-[1.7]" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">La arquitectura propuesta para SurConnect IT Solutions consiste en una red empresarial segmentada en cuatro zonas de seguridad diferenciadas, interconectadas por un dispositivo de control de acceso central (pfSense). Esta segmentación responde directamente al requerimiento R1 del proyecto y sigue el principio de mínimo privilegio, donde cada zona tiene acceso únicamente a los recursos estrictamente necesarios.</p><p class="font-claude-response-body break-words whitespace-normal leading-[1.7]" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Las cuatro zonas implementadas son:</p><div class="overflow-x-auto w-full px-2 mb-6" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">
-Zona | Descripción | Subred
--- | -- | --
-WAN | Enlace hacia Internet | 172.16.64.16/30
-LAN | Red de equipos de empleados | 172.16.0.0/18
-Servidores Internos (OPT1) | Active Directory, DNS, SMB | 172.16.64.0/29
-DMZ (OPT2) | Servidor web corporativo | 172.16.64.8/29
+2.1 Topología de Red
 
-2.2 Diagrama de topología
+La arquitectura propuesta para SurConnect IT Solutions consiste en una red empresarial segmentada en cuatro zonas de seguridad diferenciadas, interconectadas mediante un dispositivo central de control de acceso basado en pfSense.
 
-Internet
-                       |
-                  [pfSense FW-QCC01]
-                 /        |         \
-            LAN         OPT1        OPT2
-         172.16.0.0   172.16.64.0  172.16.64.8
-            /18           /29          /29
-             |              |            |
-        PC Empleados   Windows Server  Ubuntu Server
-        (CLI-W01)      (SRV-AD01)     (Nginx + HTTPS)
-        jempleado      AD + DNS + SMB  Portal dtj.net
-        csoporte
+Esta segmentación responde directamente al requerimiento R1 del proyecto y sigue el principio de mínimo privilegio, donde cada zona únicamente puede acceder a los recursos estrictamente necesarios para su funcionamiento.
 
-<head></head><h4 class="text-text-100 mt-2 -mb-1 text-base font-bold" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">2.3 Dispositivos y servicios implementados</h4><h5 class="text-text-100 mt-2 -mb-1 text-base font-bold" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Dispositivo de control de acceso — pfSense CE 2.7.2</h5><p class="font-claude-response-body break-words whitespace-normal leading-[1.7]" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">pfSense fue seleccionado como dispositivo de control de acceso por las siguientes razones:</p><ul class="[li_&amp;]:mb-0 [li_&amp;]:mt-1 [li_&amp;]:gap-1 [&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc flex flex-col gap-1 pl-8 mb-3" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><li class="font-claude-response-body whitespace-normal break-words pl-2">Es software libre y gratuito, basado en FreeBSD</li><li class="font-claude-response-body whitespace-normal break-words pl-2">Cumple simultáneamente funciones de firewall, router y controlador de acceso entre zonas</li><li class="font-claude-response-body whitespace-normal break-words pl-2">Soporta múltiples interfaces de red virtuales, lo que permite la segmentación en zonas</li><li class="font-claude-response-body whitespace-normal break-words pl-2">Cuenta con interfaz web (webConfigurador) para gestión gráfica de reglas</li><li class="font-claude-response-body whitespace-normal break-words pl-2">Permite la instalación de paquetes adicionales como Squid para filtrado de contenido web</li></ul><h5 class="text-text-100 mt-2 -mb-1 text-base font-bold" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Servidor de autenticación — Windows Server 2022</h5><p class="font-claude-response-body break-words whitespace-normal leading-[1.7]" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Windows Server 2022 fue seleccionado para el servidor de autenticación centralizada por las siguientes razones:</p><ul class="[li_&amp;]:mb-0 [li_&amp;]:mt-1 [li_&amp;]:gap-1 [&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc flex flex-col gap-1 pl-8 mb-3" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><li class="font-claude-response-body whitespace-normal break-words pl-2">Active Directory Domain Services (AD DS) es la solución más robusta y documentada para autenticación centralizada en entornos Windows</li><li class="font-claude-response-body whitespace-normal break-words pl-2">Las políticas de grupo (GPO) permiten aplicar restricciones diferenciadas por rol de manera nativa y sin configuración adicional</li><li class="font-claude-response-body whitespace-normal break-words pl-2">Los equipos cliente Windows se unen al dominio de forma directa sin necesidad de software adicional</li><li class="font-claude-response-body whitespace-normal break-words pl-2">La versión de evaluación de 180 días es suficiente para el desarrollo del proyecto</li></ul><h5 class="text-text-100 mt-2 -mb-1 text-base font-bold" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Servidor web — Ubuntu Server 24.04 LTS con Nginx</h5><p class="font-claude-response-body break-words whitespace-normal leading-[1.7]" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Ubuntu Server fue seleccionado para el servidor web por las siguientes razones:</p><ul class="[li_&amp;]:mb-0 [li_&amp;]:mt-1 [li_&amp;]:gap-1 [&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc flex flex-col gap-1 pl-8 mb-3" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><li class="font-claude-response-body whitespace-normal break-words pl-2">Es un sistema operativo liviano que consume aproximadamente 512 MB de RAM</li><li class="font-claude-response-body whitespace-normal break-words pl-2">Nginx es un servidor web de alto rendimiento, ampliamente usado en producción</li><li class="font-claude-response-body whitespace-normal break-words pl-2">Al ser Linux, es ideal para servidores expuestos en la DMZ por su robustez y seguridad</li><li class="font-claude-response-body whitespace-normal break-words pl-2">La versión ARM64 es compatible con el chip Apple M4 del equipo de Quitian</li></ul><h4 class="text-text-100 mt-2 -mb-1 text-base font-bold" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">2.4 Hipervisores utilizados</h4><div class="overflow-x-auto w-full px-2 mb-6" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">
-Equipo | Hipervisor | Justificación
--- | -- | --
-Carva (Windows) | VirtualBox 7.x | Gratuito, compatible con Windows, soporta redes internas
-Tifa (Windows) | VirtualBox 7.x | Gratuito, compatible con Windows, soporta redes internas
-Quitian (Mac M4) | UTM | Única opción compatible con ARM64 en macOS
+Zonas implementadas
 
-</div>
+| Zona                          | Descripción                                | Subred            |
+|-------------------------------|--------------------------------------------|-------------------|
+| WAN                           | Enlace hacia Internet                      | 172.16.64.16/30  |
+| LAN                           | Red de equipos de empleados                | 172.16.0.0/18    |
+| Servidores Internos (OPT1)    | Active Directory, DNS y SMB                | 172.16.64.0/29   |
+| DMZ (OPT2)                    | Servidor web corporativo                   | 172.16.64.8/29   |
 
-</div>
+------------------------------------------------------------
+
+2.2 Diagrama de Topología
+
+                           INTERNET
+                                |
+                       [ pfSense FW-QCC01 ]
+                         /        |        \
+                        /         |         \
+                     LAN        OPT1       OPT2
+               172.16.0.0/18  172.16.64.0/29  172.16.64.8/29
+                     |            |              |
+              PC Empleados   Windows Server   Ubuntu Server
+                (CLI-W01)      (SRV-AD01)    (Nginx + HTTPS)
+                                     |
+                           AD + DNS + SMB
+                                     |
+                               Portal dtj.net
+
+------------------------------------------------------------
+
+2.3 Dispositivos y Servicios Implementados
+
+Dispositivo de Control de Acceso — pfSense CE 2.7.2
+
+pfSense fue seleccionado como dispositivo de control de acceso por las siguientes razones:
+
+- Es software libre y gratuito, basado en FreeBSD.
+- Cumple simultáneamente funciones de firewall, router y controlador de acceso entre zonas.
+- Soporta múltiples interfaces de red virtuales, permitiendo la segmentación de la red.
+- Cuenta con interfaz web (webConfigurator) para la administración gráfica de reglas.
+- Permite instalar paquetes adicionales como Squid para filtrado de contenido web.
+
+------------------------------------------------------------
+
+Servidor de Autenticación — Windows Server 2022
+
+Windows Server 2022 fue seleccionado para el servidor de autenticación centralizada por las siguientes razones:
+
+- Active Directory Domain Services (AD DS) es una de las soluciones más robustas y documentadas para autenticación centralizada en entornos Windows.
+- Las políticas de grupo (GPO) permiten aplicar restricciones diferenciadas por rol de forma nativa.
+- Los equipos cliente Windows pueden unirse directamente al dominio sin software adicional.
+- La versión de evaluación de 180 días es suficiente para el desarrollo del proyecto.
+
+------------------------------------------------------------
+
+Servidor Web — Ubuntu Server 24.04 LTS con Nginx
+
+Ubuntu Server fue seleccionado para el servidor web por las siguientes razones:
+
+- Es un sistema operativo liviano que consume aproximadamente 512 MB de RAM.
+- Nginx es un servidor web de alto rendimiento ampliamente utilizado en entornos de producción.
+- Linux es ideal para servidores expuestos en una DMZ debido a su robustez y seguridad.
+- La versión ARM64 es compatible con el chip Apple M4 del equipo de Quitian.
+
+------------------------------------------------------------
+
+2.4 Hipervisores Utilizados
+
+| Equipo              | Hipervisor     | Justificación                                                   |
+|---------------------|----------------|-----------------------------------------------------------------|
+| Carva (Windows)     | VirtualBox 7.x | Gratuito, compatible con Windows y soporta redes internas       |
+| Tifa (Windows)      | VirtualBox 7.x | Gratuito, compatible con Windows y soporta redes internas       |
+| Quitian (Mac M4)    | UTM            | Única opción compatible con ARM64 en macOS                     |
