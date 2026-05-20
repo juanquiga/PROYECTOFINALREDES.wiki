@@ -1,9 +1,63 @@
-<head></head><hr class="border-border-200 border-t-0.5 my-3 mx-1.5" style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><h3 class="text-text-100 mt-3 -mb-1 text-[1.125rem] font-bold" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">4. Implementación de la Topología en el Entorno Virtualizado</h3><h4 class="text-text-100 mt-2 -mb-1 text-base font-bold" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">4.1 Selección y justificación del hipervisor</h4><p class="font-claude-response-body break-words whitespace-normal leading-[1.7]" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">El equipo seleccionó dos hipervisores según las características de cada equipo físico:</p><p class="font-claude-response-body break-words whitespace-normal leading-[1.7]" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><strong>VirtualBox 7.x (Carva y Tifa — Windows)</strong></p><ul class="[li_&amp;]:mb-0 [li_&amp;]:mt-1 [li_&amp;]:gap-1 [&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc flex flex-col gap-1 pl-8 mb-3" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><li class="font-claude-response-body whitespace-normal break-words pl-2">Gratuito y de código abierto</li><li class="font-claude-response-body whitespace-normal break-words pl-2">Compatible con Windows 10/11</li><li class="font-claude-response-body whitespace-normal break-words pl-2">Soporta múltiples adaptadores de red por VM incluyendo modo Bridged y Red Interna</li><li class="font-claude-response-body whitespace-normal break-words pl-2">Permite crear redes virtuales internas con nombres personalizados (LAN-QCC, SRV-QCC, DMZ-QCC)</li><li class="font-claude-response-body whitespace-normal break-words pl-2">Amplia documentación y comunidad de soporte</li></ul><p class="font-claude-response-body break-words whitespace-normal leading-[1.7]" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><strong>UTM (Quitian — Mac M4)</strong></p><ul class="[li_&amp;]:mb-0 [li_&amp;]:mt-1 [li_&amp;]:gap-1 [&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc flex flex-col gap-1 pl-8 mb-3" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><li class="font-claude-response-body whitespace-normal break-words pl-2">Único hipervisor compatible con arquitectura ARM64 en macOS</li><li class="font-claude-response-body whitespace-normal break-words pl-2">Basado en QEMU, soporta emulación de máquinas virtuales ARM</li><li class="font-claude-response-body whitespace-normal break-words pl-2">Compatible con imágenes ISO de Ubuntu Server ARM64</li><li class="font-claude-response-body whitespace-normal break-words pl-2">Interfaz gráfica intuitiva para macOS</li></ul><h4 class="text-text-100 mt-2 -mb-1 text-base font-bold" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">4.2 Configuración de redes virtuales</h4><p class="font-claude-response-body break-words whitespace-normal leading-[1.7]" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Para aislar cada zona de red se configuraron redes virtuales en VirtualBox con los siguientes nombres:</p><div class="overflow-x-auto w-full px-2 mb-6" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">
-Red virtual | Zona | Interfaz pfSense
--- | -- | --
-LAN-QCC | LAN | em1
-SRV-QCC | Servidores Internos | em2
-DMZ-QCC | DMZ | em3
-Adaptador Puente WiFi | WAN | em0
+4. Virtualización y Redes Virtuales
 
-</div><p class="font-claude-response-body break-words whitespace-normal leading-[1.7]" style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><strong>Reto encontrado:</strong><span class="Apple-converted-space"> </span>La red WiFi de la universidad bloqueaba la comunicación entre dispositivos, por lo que para la sustentación se utilizó un hotspot personal desde un celular, garantizando conectividad completa entre todos los equipos.</p>
+4.1 Selección y Justificación del Hipervisor
+
+El equipo seleccionó dos hipervisores distintos según las características y compatibilidad de cada equipo físico utilizado durante el desarrollo del proyecto.
+
+------------------------------------------------------------
+
+VirtualBox 7.x (Carva y Tifa — Windows)
+
+VirtualBox fue seleccionado por las siguientes razones:
+
+- Es gratuito y de código abierto.
+- Compatible con Windows 10 y Windows 11.
+- Soporta múltiples adaptadores de red por máquina virtual.
+- Permite utilizar modos de red como:
+  - Bridged Adapter (Adaptador Puente)
+  - Internal Network (Red Interna)
+- Facilita la creación de redes virtuales internas con nombres personalizados como:
+  - LAN-QCC
+  - SRV-QCC
+  - DMZ-QCC
+- Cuenta con amplia documentación y una gran comunidad de soporte.
+
+------------------------------------------------------------
+
+UTM (Quitian — Mac M4)
+
+UTM fue seleccionado debido a las limitaciones de compatibilidad de los equipos Apple Silicon (ARM64).
+
+Las razones principales fueron:
+
+- Es uno de los pocos hipervisores compatibles con arquitectura ARM64 en macOS.
+- Está basado en QEMU, permitiendo emulación y virtualización de sistemas ARM.
+- Compatible con imágenes ISO de Ubuntu Server ARM64.
+- Posee una interfaz gráfica intuitiva y optimizada para macOS.
+
+------------------------------------------------------------
+
+4.2 Configuración de Redes Virtuales
+
+Para aislar cada zona de red se configuraron redes virtuales específicas dentro de VirtualBox y UTM.
+
+La asignación realizada fue la siguiente:
+
+| Red Virtual               | Zona                  | Interfaz pfSense |
+|----------------------------|-----------------------|------------------|
+| LAN-QCC                    | LAN                   | em1              |
+| SRV-QCC                    | Servidores Internos   | em2              |
+| DMZ-QCC                    | DMZ                   | em3              |
+| Adaptador Puente WiFi      | WAN                   | em0              |
+
+------------------------------------------------------------
+
+Reto Encontrado Durante la Implementación
+
+Durante las pruebas de conectividad se identificó que la red WiFi de la universidad bloqueaba la comunicación directa entre dispositivos conectados, afectando la interacción entre las máquinas virtuales distribuidas en diferentes equipos físicos.
+
+Para solucionar este problema durante la sustentación, el equipo utilizó un hotspot personal generado desde un teléfono móvil, permitiendo:
+
+- Comunicación completa entre todos los equipos.
+- Conectividad estable entre las máquinas virtuales.
+- Correcto funcionamiento de los servicios de red y pruebas de acceso.
