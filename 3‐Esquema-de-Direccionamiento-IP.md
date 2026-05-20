@@ -69,61 +69,47 @@ Las máquinas virtuales fueron configuradas en modo Bridged (Adaptador Puente), 
 Sin embargo, el esquema de direccionamiento original basado en 172.16.x.x se mantuvo como referencia oficial de diseño para la documentación y la arquitectura lógica de la red.
 
 
-TABLAS DE SUBNETEO
+TABLAS DE SUBNETEO — SURCONNECT IT SOLUTIONS
 
 ZONA LAN — 172.16.0.0/18
-Campo                         Valor
-------------------------------------------------
-Dirección de red              172.16.0.0
-Máscara                       255.255.192.0
-Prefijo                       /18
-Gateway (pfSense LAN)         172.16.0.1
-Rango de hosts                172.16.0.2 — 172.16.63.254
-Broadcast                     172.16.63.255
-Hosts útiles                  16.382
-
-------------------------------------------------
+Dirección de red:        172.16.0.0
+Máscara:                 255.255.192.0
+Prefijo:                 /18
+Gateway (pfSense LAN):   172.16.0.1
+Rango de hosts:          172.16.0.2 - 172.16.63.254
+Broadcast:               172.16.63.255
+Hosts útiles:            16,382
 
 ZONA SERVIDORES INTERNOS — 172.16.64.0/29
-Campo                         Valor
-------------------------------------------------
-Dirección de red              172.16.64.0
-Máscara                       255.255.255.248
-Prefijo                       /29
-Gateway (pfSense INT)         172.16.64.1
-Rango de hosts                172.16.64.2 — 172.16.64.6
-Broadcast                     172.16.64.7
-Hosts útiles                  6
+Dirección de red:        172.16.64.0
+Máscara:                 255.255.255.248
+Prefijo:                 /29
+Gateway (pfSense INT):   172.16.64.1
+Rango de hosts:          172.16.64.2 - 172.16.64.6
+Broadcast:               172.16.64.7
+Hosts útiles:            6
 
-Asignación sugerida:
-• 172.16.64.2 → Windows Server (Active Directory + DNS)
-• 172.16.64.3 → Servidor de archivos (SMB)
-
-------------------------------------------------
+Asignación:
+- 172.16.64.2 → Windows Server (AD DS + DNS)
+- 172.16.64.3 → Servidor de archivos (SMB)
 
 ZONA DMZ — 172.16.64.8/29
-Campo                         Valor
-------------------------------------------------
-Dirección de red              172.16.64.8
-Máscara                       255.255.255.248
-Prefijo                       /29
-Gateway (pfSense DMZ)         172.16.64.9
-Rango de hosts                172.16.64.10 — 172.16.64.14
-Broadcast                     172.16.64.15
-Hosts útiles                  6
+Dirección de red:        172.16.64.8
+Máscara:                 255.255.255.248
+Prefijo:                 /29
+Gateway (pfSense DMZ):   172.16.64.9
+Rango de hosts:          172.16.64.10 - 172.16.64.14
+Broadcast:               172.16.64.15
+Hosts útiles:            6
 
-Asignación sugerida:
-• 172.16.64.10 → Servidor Web (Nginx / HTTPS)
-
-------------------------------------------------
+Asignación:
+- 172.16.64.10 → Servidor Web (Nginx / HTTPS)
 
 ZONA WAN — 172.16.64.16/30
-Campo                         Valor
-------------------------------------------------
-Dirección de red              172.16.64.16
-Máscara                       255.255.255.252
-Prefijo                       /30
-Gateway (Internet simulado)   172.16.64.17
-Rango de hosts                172.16.64.17 — 172.16.64.18
-Broadcast                     172.16.64.19
-Hosts útiles                  2
+Dirección de red:        172.16.64.16
+Máscara:                 255.255.255.252
+Prefijo:                 /30
+Gateway (Internet):      172.16.64.17
+Rango de hosts:          172.16.64.17 - 172.16.64.18
+Broadcast:               172.16.64.19
+Hosts útiles:            2
