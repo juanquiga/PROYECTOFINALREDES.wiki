@@ -1,3 +1,8 @@
+## TOPOLOGIA
+<img width="990" height="1280" alt="PHOTO-2026-05-19-21-04-38" src="https://github.com/user-attachments/assets/20596511-147f-4dd0-92bb-484d2c3492fb" />
+
+
+
 ## IMAGENES
 <img width="1600" height="1200" alt="44e2e691-eb50-4eaa-981a-bbfa99837acd" src="https://github.com/user-attachments/assets/72586a1f-d915-4e0c-a527-20efd0855dfd" />
 <img width="1600" height="1200" alt="13e9264c-a4e6-4189-88d1-82d66c2aef0e" src="https://github.com/user-attachments/assets/1b1ddcd0-99c3-4841-b1fd-b19b2d3e1255" />
