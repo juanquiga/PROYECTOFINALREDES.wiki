@@ -6,6 +6,8 @@ Durante el desarrollo del proyecto, el equipo DTJ utilizó asistentes de intelig
 
 La IA fue utilizada como herramienta de acompañamiento técnico y aprendizaje, complementando los conocimientos adquiridos en el curso de Redes y Comunicación de Datos.
 
+https://chatgpt.com/share/6a0d2e08-2024-83e9-af5a-d1143106b225
+
 ------------------------------------------------------------
 
 11.2 Objetivo del Uso de IA
