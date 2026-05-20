@@ -188,9 +188,8 @@ Firmas
 
 Carva — Tifa — Quitian
 
-============================================================
+
 ACTA 005
-============================================================
 
 Fecha: 15 de mayo de 2026  
 Modalidad: Virtual (Microsoft Teams)  
@@ -250,9 +249,9 @@ Firmas
 
 Carva — Tifa — Quitian
 
-============================================================
+
 ACTA 006
-============================================================
+
 
 Fecha: 17 de mayo de 2026  
 Modalidad: Presencial (Casa de Tifa)  
