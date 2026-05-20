@@ -1,8 +1,8 @@
 14. Actas de Reunión del Proyecto
 
-============================================================
+
 ACTA 001
-============================================================
+
 
 Fecha: 5 de mayo de 2026  
 Modalidad: Virtual (Microsoft Teams)  
@@ -45,9 +45,9 @@ Firmas
 
 Carva — Tifa — Quitian
 
-============================================================
+
 ACTA 002
-============================================================
+
 
 Fecha: 8 de mayo de 2026  
 Modalidad: Virtual (Microsoft Teams)  
@@ -96,9 +96,9 @@ Firmas
 
 Carva — Tifa — Quitian
 
-============================================================
+
 ACTA 003
-============================================================
+
 
 Fecha: 10 de mayo de 2026  
 Modalidad: Virtual (Microsoft Teams)  
@@ -143,9 +143,9 @@ Firmas
 
 Carva — Tifa — Quitian
 
-============================================================
+
 ACTA 004
-============================================================
+
 
 Fecha: 13 de mayo de 2026  
 Modalidad: Presencial (Casa de Tifa)  
@@ -317,9 +317,9 @@ Firmas
 
 Carva — Tifa — Quitian
 
-============================================================
+
 ACTA 007
-============================================================
+
 
 Fecha: 18 de mayo de 2026  
 Modalidad: Presencial  
